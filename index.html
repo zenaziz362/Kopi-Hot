@@ -1,0 +1,261 @@
+<!DOCTYPE html> 
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌙 I Wanna Be Yours ✨</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { 
+      background: radial-gradient(circle at center, #0d121f 0%, #05070a 100%);
+      color: #e0e0e0; 
+      font-family: 'Cinzel', serif;
+      text-align: center; 
+      padding: 0;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    #start-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      z-index: 999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 1.2s ease;
+    }
+    
+    #start-btn {
+      padding: 18px 45px;
+      font-size: 20px;
+      font-weight: 900;
+      background: transparent;
+      color: #ffc0cb;
+      font-family: 'Cinzel', serif;
+      border: 2px solid #ffc0cb;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 192, 203, 0.2);
+      transition: all 0.3s;
+      font-family: 'Cinzel', serif;
+    }
+
+    #start-btn:hover {
+      background: #ffc0cb;
+      color: #000;
+      box-shadow: 0 0 40px rgba(255, 192, 203, 0.6);
+    }
+
+    .moon {
+      position: fixed;
+      top: 50px;
+      right: 12%;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      box-shadow: -15px 15px 0 2px #fffce0;
+      filter: drop-shadow(0 0 20px #fffce0);
+      z-index: 1;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle var(--duration) infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.1; }
+      50% { opacity: 0.8; }
+    }
+
+    #content-container {
+      padding: 40px 20px;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+
+    /* JUDUL */
+    h1 {
+      font-family: 'Cinzel', serif;
+      color: #ffc0cb;
+      letter-spacing: 4px;
+      margin-top: 100px;
+      margin-bottom: 60px;
+      font-size: 26px;
+      text-shadow: 0 0 12px rgba(255, 192, 203, 0.6);
+    }
+
+    /* LIRIK */
+    .line {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      margin-bottom: 25px;
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(20px);
+      transition: all 1.5s ease;
+      letter-spacing: 1px;
+      text-shadow: 0 0 8px rgba(255,255,255,0.2);
+    }
+
+    .line.visible {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+
+    /* ENDING */
+    .final-love {
+      font-family: 'ARIAL BLACK', sans-serif;
+      font-size: 50px;
+      font-weight: 900;
+      color: #377dd8;
+      margin-top: 60px;
+      font-weight: normal;
+      text-shadow: 0 0 30px #e91d42;
+      opacity: 0;
+      transition: opacity 2.5s ease;
+      padding-bottom: 100px;
+    }
+    
+    .final-love.visible { 
+        opacity: 1; 
+        animation: pulse 1.5s infinite; 
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="start-screen">
+    <button id="start-btn"> For Lalap Pondok Petir 💙 </button>
+  </div>
+
+  <audio id="music" preload="auto">
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="content-container">
+    <div id="stars-container"></div>
+    <div class="moon"></div>
+    <h1> 💙 I wanna be yours (plenger version) 🤍</h1>
+    <div id="output"></div>
+  </div>
+
+  <script>
+    const container = document.getElementById('stars-container');
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      const size = Math.random() * 2 + 0.5;
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+      star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+      star.style.animationDelay = Math.random() * 5 + 's';
+      container.appendChild(star);
+    }
+
+    const lyricsData = [
+      { text: "Aku ingin jd penyedot debu milikmu🧹", time: 7.0 },
+      { text: "ngehirup debu yg km tinggalkn (uhuk- uhuk)💨", time: 11.0 },
+      { text: "Aku ingin jd Ford Cortina (ngueng)🚗", time: 14.3 },
+      { text: "Aku gk bkal berkarat (emas bos😎)🛡️", time: 17.0 },
+      { text: "Jika Km suka kopi panas (enakan dingin)🧊", time: 21.8 },
+      { text: "Biarin aku jd tempat kopimu☕ (jan diminum, maag ege)", time: 24.6 },
+      { text: "Km yg memutuskn, sayang🥃 (cihuy)", time: 28.0 },
+      { text: "Aku hanya ingin jd milikmu💙", time: 31.0 },
+      { text: "Rahasia yg kupendem🔒 ", time: 35.7 },
+      { text: "Sulit bngt disembunyiin (riil ieu)👀", time: 39.0 },
+      { text: "Mungkin aku hnya ingin ningning🤍(eh salah)", time: 42.5 },
+      { text: "Anuu aku ingin jd milik mu💙", time: 45.0 },
+      { text: "Aku ingin jd milik mu🤍", time: 47.0 }
+    ];
+
+    const startBtn = document.getElementById('start-btn');
+    const music = document.getElementById('music');
+    const out = document.getElementById("output");
+
+    lyricsData.forEach((line, i) => {
+      const div = document.createElement("div");
+      div.className = "line";
+      div.id = "l-" + i;
+      div.textContent = line.text;
+      out.appendChild(div);
+    });
+
+    const final = document.createElement("div");
+    final.className = "final-love";
+    final.textContent = "💙+🤍= 🩵 THATS SIMPLE";
+    out.appendChild(final);
+
+    let sequenceTriggered = false;
+
+    function startVisualSequence() {
+      if (sequenceTriggered) return; 
+      sequenceTriggered = true;
+
+      lyricsData.forEach((line, i) => {
+        setTimeout(() => {
+          const el = document.getElementById("l-" + i);
+          if (el) {
+            el.classList.add("visible");
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }, line.time * 1000);
+      });
+
+      setTimeout(() => {
+        final.classList.add("visible");
+        final.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 48500);
+    }
+
+    startBtn.onclick = () => {
+      music.currentTime = 0;
+      music.volume = 1.0;
+      
+      music.play().then(() => {
+          document.getElementById('start-screen').style.opacity = '0';
+          setTimeout(() => {
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('content-container').style.opacity = '1';
+          }, 1200);
+      }).catch(err => {
+          alert("Click again to play the song! 🎵");
+      });
+    };
+
+    music.onplay = () => {
+        startVisualSequence();
+    };
+  </script>
+</body>
+</html>
+
+
